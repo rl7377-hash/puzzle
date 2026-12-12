@@ -1,0 +1,5 @@
+; Every .ml file in this folder becomes a module of the library "puzzle".
+(library
+ (name puzzle)          ; the library's name, used by bin/ and test/
+ (wrapped false)        ; write Syntax.foo, not Puzzle.Syntax.foo
+ (libraries z3))        ; outside library from opam (same one fw used)

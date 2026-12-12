@@ -1,0 +1,7 @@
+; Applies to every folder below this one.
+; In dev mode dune normally turns warnings into errors. While we have
+; unfinished stubs (unused variables etc.) we keep warnings visible
+; but not fatal.
+(env
+ (dev
+  (flags (:standard -warn-error -a))))

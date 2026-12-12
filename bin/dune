@@ -1,0 +1,4 @@
+; bin/main.ml is a program that uses our library.
+(executable
+ (name main)
+ (libraries puzzle))
