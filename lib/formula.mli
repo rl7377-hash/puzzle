@@ -138,6 +138,18 @@ val ( <=. ) : integer -> integer -> formula
 val ( >. )  : integer -> integer -> formula
 val ( >=. ) : integer -> integer -> formula
 
+(** [ite_int c t e] is the integer term "if [c] then [t] else [e]"
+    (added for the puzzle project, used for counting). *)
+val ite_int : formula -> integer -> integer -> integer
+
+(** [sum [x1; ...; xn]] is x1 + ... + xn; [sum []] is 0
+    (added for the puzzle project). *)
+val sum : integer list -> integer
+
+(** [distinct [x1; ...; xn]] holds when no two of the terms are equal
+    (added for the puzzle project). *)
+val distinct : integer list -> formula
+
 (** [bits_and x y] is the bitwise AND of two 32-bit words. *)
 val bits_and : bits -> bits -> bits
 

@@ -73,6 +73,15 @@ let ( <=. ) (x : integer) (y : integer) : formula = Arithmetic.mk_le ctx x y
 let ( >. )  (x : integer) (y : integer) : formula = Arithmetic.mk_gt ctx x y
 let ( >=. ) (x : integer) (y : integer) : formula = Arithmetic.mk_ge ctx x y
 
+(* added for the puzzle project: counting.
+   ite_int c t e is the integer "if c then t else e";
+   sum [x1; ...; xn] is x1 + ... + xn (sum [] is 0) *)
+let ite_int (c : formula) (t : integer) (e : integer) : integer = Boolean.mk_ite ctx c t e
+let sum (xs : integer list) : integer = Arithmetic.mk_add ctx (int 0 :: xs)
+
+(* added for the puzzle project: all the terms take pairwise different values *)
+let distinct (xs : integer list) : formula = Boolean.mk_distinct ctx xs
+
 let bits_and (x : bits) (y : bits) : bits    = BitVector.mk_and ctx x y
 let bits_eq  (x : bits) (y : bits) : formula = Boolean.mk_eq ctx x y
 

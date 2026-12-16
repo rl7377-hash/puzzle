@@ -1,12 +1,10 @@
-(* Step 1: your AST types go here.
-
-   You need:
+(* The abstract syntax tree of a puzzle:
      decl      Group, Each, Capacity
      clue      Has, Before, NextTo, Same, Not, And, Or, If
      question  Exists, Can, Must, Unique, Assume, Answer
      puzzle    a record holding the three lists
 *)
-(*AST holds OCaml types! not formula.mli types, Z3 formula will use formula.mli*)
+(*AST holds OCaml types, not formula.mli types, Z3 formula will use formula.mli*)
 type name = string
 
 type decl = 
@@ -27,7 +25,7 @@ type clue =
 
 type question =
   | Exists                      (*Is there an answer?*)
-  | Can of clue                 (*Can S?*)
+  | Can of clue                 (*Can S? (where S is a clue)*)
   | Must of clue                (*Must S?*)
   | Unique                      (*Is there only one answer?*)
   | Answer                      (*What is an answer?*)
